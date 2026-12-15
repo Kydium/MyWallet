@@ -55,6 +55,16 @@ jobs:
             sleep 2
             adb exec-out screencap -p > shots/5-aviso.png
             adb shell cmd statusbar collapse || true
+            adb shell am start -W -a android.intent.action.VIEW -d "mywallet://probar-programado" io.github.kydium.mywallet || true
+            sleep 3
+            adb exec-out screencap -p > shots/6-programado.png
+            adb shell dumpsys alarm | grep -i -A3 mywallet | head -20 > shots/alarmas.txt || true
+            adb shell input keyevent KEYCODE_HOME
+            sleep 75
+            adb shell dumpsys notification --noredact | grep -iE "android.text=String \(Aviso programado" > shots/programado.txt || true
+            adb shell cmd statusbar expand-notifications || true
+            sleep 2
+            adb exec-out screencap -p > shots/7-programado-llego.png
             adb logcat -d | grep -iE "chromium|tauri|mywallet|AndroidRuntime|RustStdoutStderr|Notification" | tail -n 80 > shots/log.txt || true
       - name: Guardar capturas en la rama capturas
         if: always()

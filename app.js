@@ -363,6 +363,7 @@ var usedLinks = {};
 function handleAppLink(url) {
   if (usedLinks[url]) return; usedLinks[url] = true;
   if (/^mywallet:\/*probar-aviso/.test(url || '')) { showNotice('My Wallet', 'Así te llegarán los recordatorios.'); return; }
+  if (/^mywallet:\/*probar-programado/.test(url || '')) { try { localStorage.removeItem(remindSigKey()); } catch (e) {} native('set_reminders', {items:[{id:4242, title:'My Wallet', body:'Aviso programado de prueba', at:Date.now() + 60000}]}).then(function (n) { toast('Programados: ' + n); }, function (e) { toast('Error: ' + e); }); return; }
   if (/^mywallet:\/*probar-excel/.test(url || '')) { saveBytes('MyWallet-prueba.xlsx', buildXlsx([{name:'Prueba', rows:[['Hola'], [1.5]]}]), '').then(function (w) { toast('Guardado: ' + w); }, function (e) { toast('Error: ' + e); }); return; }
   var m = /^mywallet:\/*auth[^#?]*[#?](.*)$/.exec(url || ''); if (!m) return;
   var q = new URLSearchParams(m[1]), id = q.get('id'), at = q.get('at');
