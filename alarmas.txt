@@ -1,0 +1,9 @@
+    RTC_WAKEUP #12: Alarm{97b3ed9 type 0 origWhen 1797321853000 whenElapsed 153324 io.github.kydium.mywallet}
+      tag=*walarm*:io.github.kydium.mywallet/app.tauri.notification.TimedNotificationPublisher
+      type=RTC_WAKEUP origWhen=2026-12-15 08:04:13.000 window=+44s733ms repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+56s335ms app_standby=-3s310ms device_idle=-- battery_saver=-3s310ms tare=-3s310ms
+      whenElapsed=+56s335ms maxWhenElapsed=+1m41s68ms
+      operation=PendingIntent{b76109e: PendingIntentRecord{289677f io.github.kydium.mywallet broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
+    ELAPSED #13: Alarm{d43f34c type 3 origWhen 221487 whenElapsed 221487 com.google.android.gms}
+      tag=*alarm*:com.google.android.chimera.container.NEW_MODULE_TIMEOUT

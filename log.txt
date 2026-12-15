@@ -1,0 +1,80 @@
+12-15 08:03:24.057  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.FlashNotificationsIntroPreferenceController
+12-15 08:03:24.057  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.FlashNotificationIllustrationPreferenceController
+12-15 08:03:24.057  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.CameraFlashNotificationPreferenceController
+12-15 08:03:24.057  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.ScreenFlashNotificationPreferenceController
+12-15 08:03:24.057  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.FlashNotificationsPreviewPreferenceController
+12-15 08:03:24.057  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.FlashNotificationsFooterPreferenceController
+12-15 08:03:24.062  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.RemoteVolumeGroupController
+12-15 08:03:24.062  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.SpatialAudioPreferenceController
+12-15 08:03:24.062  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.SpatialAudioWiredHeadphonesController
+12-15 08:03:24.062  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.CallVolumePreferenceController
+12-15 08:03:24.062  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.zen.ZenModePreferenceController
+12-15 08:03:24.063  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.SpatialAudioParentPreferenceController
+12-15 08:03:24.063  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.google.android.settings.notification.ClearCallingPreferenceController
+12-15 08:03:24.063  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.WorkSoundsPreferenceController
+12-15 08:03:24.063  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.NotificationVibrationTogglePreferenceController
+12-15 08:03:24.063  1049  1070 W PrefCtrlListHelper: Cannot instantiate controller from reflection: com.android.settings.accessibility.NotificationVibrationTogglePreferenceController
+12-15 08:03:24.063  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.BubbleNotificationIllustrationPreferenceController
+12-15 08:03:24.063  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.BubbleNotificationPreferenceController
+12-15 08:03:24.092  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.ConversationListSummaryPreferenceController
+12-15 08:03:24.092  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.BubbleSummaryNotificationPreferenceController
+12-15 08:03:24.092  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.applications.specialaccess.notificationaccess.NotificationAccessController
+12-15 08:03:24.092  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.RedactNotificationPreferenceController
+12-15 08:03:24.092  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.RedactNotificationPreferenceController
+12-15 08:03:24.092  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.zen.ZenModePreferenceController
+12-15 08:03:24.092  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.ShowOnlyUnseenNotificationsOnLockscreenPreferenceController
+12-15 08:03:24.092  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.FlashNotificationsPreferenceController
+12-15 08:03:24.092  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.SnoozeNotificationPreferenceController
+12-15 08:03:24.092  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.BadgingNotificationPreferenceController
+12-15 08:03:24.092  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.PulseNotificationPreferenceController
+12-15 08:03:24.094  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.applications.specialaccess.notificationaccess.NotificationAccessController
+12-15 08:03:24.105  1049  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.applications.specialaccess.notificationaccess.NotificationAccessScreenPreferenceController
+12-15 08:03:24.176  4445  4535 W BugleAction: cksi: Jibe SDK Service not available. Is the Jibe SDK service running? Did you call connect() and wait for the notification before calling an API function?
+12-15 08:03:24.208  4732  4773 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.notifications.platform#com.google.android.googlequicksearchbox
+12-15 08:03:24.226  1715  2223 W A       : Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-15 08:03:24.246  2911  3129 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.notifications.platform#com.google.android.dialer
+12-15 08:03:24.372  5803  6218 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-15 08:03:24.553  1049  1254 V SettingsSearchProvider: com.android.settings.notification.SoundWorkSettings$1@f8a0722 tried to add an empty non-indexable key
+12-15 08:03:24.581  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.google.android.settings.notification.ClearCallingTogglePreferenceController
+12-15 08:03:24.581  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.google.android.settings.notification.ClearCallingFooterPreferenceController
+12-15 08:03:24.583  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.FlashNotificationsIntroPreferenceController
+12-15 08:03:24.583  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.FlashNotificationIllustrationPreferenceController
+12-15 08:03:24.583  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.CameraFlashNotificationPreferenceController
+12-15 08:03:24.583  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.ScreenFlashNotificationPreferenceController
+12-15 08:03:24.583  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.FlashNotificationsPreviewPreferenceController
+12-15 08:03:24.583  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.FlashNotificationsFooterPreferenceController
+12-15 08:03:24.590  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.SpatialAudioPreferenceController
+12-15 08:03:24.590  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.SpatialAudioWiredHeadphonesController
+12-15 08:03:24.591  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.NotificationVibrationTogglePreferenceController
+12-15 08:03:24.591  1049  1254 W PrefCtrlListHelper: Cannot instantiate controller from reflection: com.android.settings.accessibility.NotificationVibrationTogglePreferenceController
+12-15 08:03:24.592  1049  1254 W PrefControllerMixin: Skipping updateNonIndexableKeys due to empty key com.android.settings.notification.LockScreenNotificationPreferenceController@9432307
+12-15 08:03:24.616  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.ConversationListSummaryPreferenceController
+12-15 08:03:24.616  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.BubbleSummaryNotificationPreferenceController
+12-15 08:03:24.616  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.applications.specialaccess.notificationaccess.NotificationAccessController
+12-15 08:03:24.616  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.RedactNotificationPreferenceController
+12-15 08:03:24.618  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.RedactNotificationPreferenceController
+12-15 08:03:24.619  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.zen.ZenModePreferenceController
+12-15 08:03:24.619  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.ShowOnlyUnseenNotificationsOnLockscreenPreferenceController
+12-15 08:03:24.619  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.FlashNotificationsPreferenceController
+12-15 08:03:24.619  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.SnoozeNotificationPreferenceController
+12-15 08:03:24.619  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.BadgingNotificationPreferenceController
+12-15 08:03:24.619  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.PulseNotificationPreferenceController
+12-15 08:03:24.625  1049  1254 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.applications.specialaccess.notificationaccess.NotificationAccessScreenPreferenceController
+12-15 08:03:25.096  5803  6218 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-15 08:03:39.994  1715  6518 W BlobLobber: Notification for download id 13 which we didn't know or failed
+12-15 08:04:08.521  5803  6564 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-15 08:04:08.522  5803  6564 I Pay     : Requested immediate check to see whether to show pay module downloading complete notification. [CONTEXT service_id=198 ]
+12-15 08:04:08.523  5803  6564 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-15 08:04:09.122  5803  5921 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-15 08:04:09.171  5803  5921 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-15 08:04:09.171  5803  5921 W Pay     : No account found on the task or the device. Notification task will not be rescheduled. [CONTEXT service_id=198 ]
+12-15 08:04:23.008   520   520 D FlashNotifController: requestStartFlashNotification
+12-15 08:04:23.008   520   520 I FlashNotifController: startFlashNotification: type=1, tag=android
+12-15 08:04:23.008   520   520 D FlashNotifController: Flash notification is disabled
+12-15 08:04:23.009   520   520 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-15 08:04:23.010  1623  1744 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-15 08:04:23.010  1623  1744 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-15 08:04:23.023   520   895 I MediaFocusControl: requestAudioFocus() from uid/pid 10168/830 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@8f45149 callingPack=com.android.systemui req=3 flags=0x0 sdk=34
+12-15 08:04:23.211  1623  1744 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-15 08:04:23.212  1623  1744 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-15 08:04:23.538   397   989 D AudioFlinger: Client defaulted notificationFrames to 12512 for frameCount 25024

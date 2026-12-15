@@ -1,0 +1,19 @@
+    NotificationRecord(0x0073996d: pkg=io.github.kydium.mywallet user=UserHandle{0} id=-861203961 tag=null importance=3 key=0|io.github.kydium.mywallet|-861203961|null|10192: Notification(channel=default shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x8 color=0x00000000 vis=PRIVATE))
+      opPkg=io.github.kydium.mywallet
+      icon=Icon(typ=RESOURCE pkg=io.github.kydium.mywallet id=0x0108009b)
+      key=0|io.github.kydium.mywallet|-861203961|null|10192
+      groupKey=0|io.github.kydium.mywallet|-861203961|null|10192
+            contentIntent=PendingIntent{145b9a2: PendingIntentRecord{ff2b823 io.github.kydium.mywallet startActivity (allowlist: 1d17bb1:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+            deleteIntent=PendingIntent{e8b9633: PendingIntentRecord{c854120 io.github.kydium.mywallet broadcastIntent (allowlist: 1d17bb1:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+                android.title=String (My Wallet)
+                android.textLines=CharSequence[] (0)
+                android.text=String (Así te llegarán los recordatorios.)
+                android.appInfo=ApplicationInfo (ApplicationInfo{7a4adf0 io.github.kydium.mywallet})
+                android.title.big=String (My Wallet)
+                android.title=String (Serial console enabled)
+                android.text=String (Performance is impacted. To disable, check bootloader.)
+                android.title=String (Configure AT Translated Set 2 keyboard)
+                android.text=String (Tap to select language and layout)
+  mSoundNotificationKey=0|io.github.kydium.mywallet|-861203961|null|10192
+      AppSettings: io.github.kydium.mywallet (10192) importance=DEFAULT userSet=false
+      key='io.github.kydium.mywallet',
