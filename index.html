@@ -130,6 +130,10 @@ main{flex:1;min-width:0;padding:32px 32px 48px}
 .addcard{border:2px dashed var(--dash);background:transparent;border-radius:22px;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:700;color:var(--ink2)}
 .addcard:hover{background:var(--hover)}
 .setrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.grip{border:0;background:none;color:var(--muted);padding:8px 2px;margin:0 -6px;cursor:grab;touch-action:none;display:inline-flex;flex-shrink:0;border-radius:8px}
+.grip:focus-visible{outline:2px solid var(--ink)}
+.setrow.dragging{position:relative;z-index:5;background:var(--surface);box-shadow:0 10px 28px rgba(0,0,0,.18);border-radius:14px;cursor:grabbing}
+.setrow.dragging .grip{cursor:grabbing;color:var(--ink)}
 .setrow:last-child{border-bottom:0}
 .menurow{text-decoration:none;color:var(--ink);padding:14px 0}
 .menurow>svg{color:var(--muted);flex-shrink:0}
@@ -416,6 +420,6 @@ html[data-theme="dark"] .balance{border:1px solid #2E333B}
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-database-compat.js"></script>
 <script src="firebase-config.js?v=10"></script>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>

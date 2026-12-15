@@ -960,7 +960,7 @@ function pendingRow(it) {
 }
 function billRow(b) {
   var c = cat(b.cat), np = nextPending(b);
-  return '<div class="setrow">' + tile(c.icon, c.color, 40, 13) +
+  return '<div class="setrow" data-sid="' + esc(b.id) + '">' + grip(S.bills) + tile(c.icon, c.color, 40, 13) +
     '<span class="t"><b>' + esc(b.name) + ' · ' + money(b.amount) + '</b><span>' + freqLabel(b) + (b.auto ? ' · automático' : '') + (np ? ' · próximo: ' + whenLabel(np).toLowerCase() : ' · sin fechas próximas') + '</span></span>' +
     '<button class="del" data-edit-bill="' + esc(b.id) + '" aria-label="Editar ' + esc(b.name) + '">' + svg(P.edit, 18) + '</button></div>';
 }
@@ -1024,24 +1024,73 @@ function cfgData(kind) {
     empty:'Agrega tu efectivo, Yape, cuentas de banco, ahorros y tarjetas de crédito.',
     rows:S.accounts.map(function (a) {
       var info = isCredit(a) ? 'Disponible ' + money(Math.max((a.limit || 0) - Math.max(-bal[a.id], 0), 0)) + ' de ' + money(a.limit || 0) : (bal[a.id] < 0 ? '−' : '') + money(bal[a.id]);
-      return '<div class="setrow">' + tile(accIcon(a), a.color, 40, 13) + '<div class="t"><b>' + esc(a.name) + '</b><span>' + (TYPES[a.type] || TYPES.efectivo).name + ' · ' + info + '</span></div>' + editBtn('data-edit-acc', a.id, a.name) + '</div>';
+      return '<div class="setrow" data-sid="' + esc(a.id) + '">' + grip(S.accounts) + tile(accIcon(a), a.color, 40, 13) + '<div class="t"><b>' + esc(a.name) + '</b><span>' + (TYPES[a.type] || TYPES.efectivo).name + ' · ' + info + '</span></div>' + editBtn('data-edit-acc', a.id, a.name) + '</div>';
     }).join('')};
   if (kind === 'cfg-categorias') return {title:'Categorías y límites', add:'data-open-cat', addText:'Nueva categoría', icon:'dots', color:'naranja', count:S.cats.length, one:'categoría', many:'categorías',
     empty:'Crea categorías para ordenar tus gastos y ponles un límite mensual.',
-    rows:S.cats.map(function (c) { var n = used[c.id] || 0; return '<div class="setrow">' + tile(c.icon, c.color, 40, 13) + '<div class="t"><b>' + esc(c.name) + '</b><span>' + (c.limit ? 'Límite ' + money(c.limit) + ' al mes' : 'Sin límite') + ' · ' + plural(n, 'movimiento', 'movimientos') + '</span></div>' + editBtn('data-edit-cat', c.id, c.name) + '</div>'; }).join('')};
+    rows:S.cats.map(function (c) { var n = used[c.id] || 0; return '<div class="setrow" data-sid="' + esc(c.id) + '">' + grip(S.cats) + tile(c.icon, c.color, 40, 13) + '<div class="t"><b>' + esc(c.name) + '</b><span>' + (c.limit ? 'Límite ' + money(c.limit) + ' al mes' : 'Sin límite') + ' · ' + plural(n, 'movimiento', 'movimientos') + '</span></div>' + editBtn('data-edit-cat', c.id, c.name) + '</div>'; }).join('')};
   if (kind === 'cfg-pagos') return {title:'Pagos fijos', add:'data-open-bill', addText:'Nuevo pago', icon:'ti-repeat', color:'azul', count:S.bills.length, one:'pago fijo', many:'pagos fijos',
     empty:'Lo que pagas seguido: cada lunes, el 5 de cada mes, cada año o en una fecha exacta.',
     rows:S.bills.map(billRow).join('')};
   return {title:'Metas de ahorro', add:'data-open-goal', addText:'Nueva meta', icon:'star', color:'amarillo', count:S.goals.length, one:'meta', many:'metas',
     empty:'Un viaje, una laptop, tu fondo de emergencia…',
-    rows:S.goals.map(function (g) { return '<div class="setrow">' + tile(g.icon || 'star', g.color || 'verde', 40, 13) + '<div class="t"><b>' + esc(g.name) + '</b><span>' + money(g.saved || 0) + ' de ' + money(g.target) + '</span></div>' + editBtn('data-edit-goal', g.id, g.name) + '</div>'; }).join('')};
+    rows:S.goals.map(function (g) { return '<div class="setrow" data-sid="' + esc(g.id) + '">' + grip(S.goals) + tile(g.icon || 'star', g.color || 'verde', 40, 13) + '<div class="t"><b>' + esc(g.name) + '</b><span>' + money(g.saved || 0) + ' de ' + money(g.target) + '</span></div>' + editBtn('data-edit-goal', g.id, g.name) + '</div>'; }).join('')};
 }
 function viewCfgList(kind) {
   var d = cfgData(kind);
   return '<div class="top"><div><a class="link" href="#personalizar" style="display:inline-flex;align-items:center;gap:4px;font-size:14px">' + svg(P.left, 16, 2.2) + 'Configuración</a><h1>' + d.title + '</h1></div>' +
     '<button class="btn btn-dark" ' + d.add + '>' + svg(P.plus, 18, 2.2) + d.addText + '</button></div>' +
-    '<div class="card">' + (d.rows || '<p class="sub" style="margin:0">' + d.empty + '</p>') + '</div>';
+    (d.rows && d.count > 1 ? '<p class="sub" style="margin:0 0 10px;font-size:13px;display:flex;align-items:center;gap:6px">' + svg('ti-grip-vertical', 16, 2) + 'Arrastra desde los puntitos para cambiar el orden.</p>' : '') +
+    '<div class="card" data-sort="' + (SORT_COLL[kind] || '') + '">' + (d.rows || '<p class="sub" style="margin:0">' + d.empty + '</p>') + '</div>';
 }
+/* ------------------------------------------------------------------ */
+/* Reordenar arrastrando (cuentas, categorías, pagos fijos y metas)    */
+/* ------------------------------------------------------------------ */
+var SORT_COLL = {'cfg-cuentas':'accounts', 'cfg-categorias':'cats', 'cfg-pagos':'bills', 'cfg-metas':'goals'};
+function grip(list) { return list.length > 1 ? '<button type="button" class="grip" data-grip aria-label="Mover (arrastra o usa las flechas del teclado)">' + svg('ti-grip-vertical', 20, 2) + '</button>' : ''; }
+function saveSortOrder(listEl) {
+  var coll = listEl.getAttribute('data-sort'); if (!coll) return;
+  var ids = Array.prototype.map.call(listEl.querySelectorAll('[data-sid]'), function (r) { return r.getAttribute('data-sid'); });
+  var cur = (S[coll] || []).map(function (x) { return x.id; });
+  if (ids.join('|') === cur.join('|')) return;
+  var upd = {}; ids.forEach(function (id, i) { upd[coll + '/' + id + '/order'] = i + 1; });
+  patch(upd);
+}
+var DRAG = null;
+document.addEventListener('pointerdown', function (e) {
+  var g = e.target.closest && e.target.closest('[data-grip]'); if (!g || (e.button && e.button !== 0)) return;
+  var row = g.closest('[data-sid]'); if (!row) return;
+  e.preventDefault();
+  DRAG = {row:row, list:row.parentNode, y:e.clientY, id:e.pointerId};
+  try { g.setPointerCapture(e.pointerId); } catch (x) {}
+  row.classList.add('dragging');
+});
+document.addEventListener('pointermove', function (e) {
+  if (!DRAG || e.pointerId !== DRAG.id) return;
+  e.preventDefault();
+  var row = DRAG.row, dy = e.clientY - DRAG.y, prev = row.previousElementSibling, next = row.nextElementSibling;
+  while (next && next.hasAttribute('data-sid') && dy > next.offsetHeight / 2) { DRAG.list.insertBefore(next, row); DRAG.y += next.offsetHeight; dy = e.clientY - DRAG.y; next = row.nextElementSibling; }
+  while (prev && prev.hasAttribute('data-sid') && -dy > prev.offsetHeight / 2) { DRAG.list.insertBefore(row, prev); DRAG.y -= prev.offsetHeight; dy = e.clientY - DRAG.y; prev = row.previousElementSibling; }
+  row.style.transform = 'translateY(' + dy + 'px)';
+}, {passive:false});
+function endDrag() {
+  if (!DRAG) return;
+  var d = DRAG; DRAG = null;
+  d.row.classList.remove('dragging'); d.row.style.transform = '';
+  saveSortOrder(d.list);
+}
+document.addEventListener('pointerup', endDrag);
+document.addEventListener('pointercancel', endDrag);
+document.addEventListener('keydown', function (e) {
+  var g = document.activeElement; if (!g || !g.hasAttribute || !g.hasAttribute('data-grip')) return;
+  if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+  e.preventDefault();
+  var row = g.closest('[data-sid]'), list = row.parentNode, sib = e.key === 'ArrowUp' ? row.previousElementSibling : row.nextElementSibling;
+  if (!sib || !sib.hasAttribute('data-sid')) return;
+  if (e.key === 'ArrowUp') list.insertBefore(row, sib); else list.insertBefore(sib, row);
+  saveSortOrder(list);
+  var again = document.querySelector('[data-sid="' + row.getAttribute('data-sid') + '"] [data-grip]'); if (again) again.focus();
+});
 function viewPersonalizar() {
   var u = S.user || {};
   var standalone = IS_APP || window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
