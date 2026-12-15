@@ -4,6 +4,9 @@ name: Probar APK en emulador
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   emulator:
     runs-on: ubuntu-latest
@@ -32,12 +35,19 @@ jobs:
             adb shell monkey -p io.github.kydium.mywallet -c android.intent.category.LAUNCHER 1 || true
             sleep 25
             adb exec-out screencap -p > shots/1-abrir.png
+            adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1 || true
+            adb shell cat /sdcard/ui.xml > shots/ui.xml || true
             adb shell am start -W -a android.intent.action.VIEW -d "mywallet://auth#id=PRUEBA&at=PRUEBA" io.github.kydium.mywallet || true
             sleep 8
             adb exec-out screencap -p > shots/2-enlace.png
             adb logcat -d | grep -iE "chromium|tauri|mywallet|AndroidRuntime" | tail -n 80 > shots/log.txt || true
-      - uses: actions/upload-artifact@v4
+      - name: Guardar capturas en la rama capturas
         if: always()
-        with:
-          name: capturas
-          path: shots/
+        run: |
+          cd shots
+          git init -q -b capturas
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Capturas del emulador ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" capturas
