@@ -1,0 +1,16 @@
+{
+  "name": "my-wallet",
+  "private": true,
+  "version": "1.0.0",
+  "description": "My Wallet como app instalable (Tauri) para Android y Windows",
+  "scripts": {
+    "build:web": "node tauri-web/build-web.mjs",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@fontsource/plus-jakarta-sans": "5.1.0",
+    "@tabler/icons-webfont": "3.19.0",
+    "@tauri-apps/cli": "^2.9.0",
+    "firebase": "10.12.2"
+  }
+}

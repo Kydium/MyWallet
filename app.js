@@ -342,7 +342,24 @@ function show(which) {
   $('bottomnav').hidden = which !== 'app';
 }
 
-auth.getRedirectResult().catch(function (e) { loginError(e); });
+/* Dentro de la app instalable (Tauri) hay cosas que la web no puede hacer sola. */
+var IS_APP = !!window.__TAURI_INTERNALS__;
+var WEB_URL = 'https://kydium.github.io/MyWallet/';
+function native(cmd, args) { return window.__TAURI_INTERNALS__.invoke(cmd, args || {}); }
+function openExternal(url) { if (IS_APP) return native('open_external', {url:url}); window.open(url, '_blank', 'noopener'); return Promise.resolve(); }
+/* El navegador vuelve a la app con mywallet://auth#id=...&at=... */
+var usedLinks = {};
+function handleAppLink(url) {
+  if (usedLinks[url]) return; usedLinks[url] = true;
+  var m = /^mywallet:\/*auth[^#?]*[#?](.*)$/.exec(url || ''); if (!m) return;
+  var q = new URLSearchParams(m[1]), id = q.get('id'), at = q.get('at');
+  if (!id && !at) return;
+  show('loading');
+  auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(id || null, at || null)).catch(function (e) { show('login'); loginError(e); });
+}
+window.__mwPullLinks = function () { native('take_links').then(function (list) { (list || []).forEach(handleAppLink); }).catch(function () {}); };
+if (IS_APP) window.__mwPullLinks();
+else auth.getRedirectResult().catch(function (e) { loginError(e); });
 
 auth.onAuthStateChanged(function (u) {
   if (ref) { ref.off(); ref = null; }
@@ -425,7 +442,14 @@ function loginError(e) {
 }
 $('googleBtn').addEventListener('click', function () {
   if (navigator.onLine === false) { $('loginErr').textContent = 'Necesitas internet para iniciar sesión. Después podrás usar la app sin conexión.'; return; }
-  var b = $('googleBtn'); b.disabled = true; $('loginErr').textContent = '';
+  var b = $('googleBtn'); $('loginErr').textContent = '';
+  if (IS_APP) {
+    openExternal(WEB_URL + 'app-login.html').then(function () {
+      $('loginErr').innerHTML = '<span style="color:var(--muted)">Se abrió el navegador. Inicia sesión con Google y toca <b>Volver a My Wallet</b>.</span>';
+    }, function (e) { $('loginErr').textContent = 'No se pudo abrir el navegador (' + e + ').'; });
+    return;
+  }
+  b.disabled = true;
   auth.signInWithPopup(provider).catch(function (e) {
     if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') return auth.signInWithRedirect(provider);
     loginError(e);
@@ -1020,7 +1044,7 @@ function viewCfgList(kind) {
 }
 function viewPersonalizar() {
   var u = S.user || {};
-  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  var standalone = IS_APP || window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
   var install = standalone ? '<p class="sub" style="margin:0;font-size:13px">Ya estás usando la app instalada.</p>'
     : installEvt ? '<button class="btn btn-primary btn-sm" data-install>' + svg(P.download, 16, 2) + 'Instalar My Wallet</button>'
@@ -1210,7 +1234,7 @@ function makeInvite(sid, name) {
   u['shared/' + sid + '/meta/invite'] = {code:code, exp:exp};
   return {code:code, upd:u};
 }
-function inviteLink(code) { return location.origin + location.pathname + '#unirse-' + code; }
+function inviteLink(code) { return (IS_APP ? WEB_URL : location.origin + location.pathname) + '#unirse-' + code; }
 
 function submitSh() {
   keepSh();
@@ -1302,7 +1326,8 @@ function shClick(t, d) {
   if (d.shCopy) { var link = inviteLink(d.shCopy), txt = 'Únete a mi cuenta compartida en My Wallet con el código ' + fmtCode(d.shCopy) + ': ' + link;
     try { navigator.clipboard.writeText(txt).then(function () { toast('Enlace copiado'); }, function () { toast('Código: ' + fmtCode(d.shCopy)); }); } catch (e) { toast('Código: ' + fmtCode(d.shCopy)); } return true; }
   if (d.shSharelink) { var z = d.shSharelink.split('|'), msg = 'Únete a “' + z[1] + '” en My Wallet con el código ' + fmtCode(z[0]) + ': ' + inviteLink(z[0]);
-    if (navigator.share) navigator.share({title:'My Wallet', text:msg}).catch(function () {}); else { try { navigator.clipboard.writeText(msg).then(function () { toast('Mensaje copiado, pégalo en WhatsApp'); }); } catch (e) { toast('Código: ' + fmtCode(z[0])); } } return true; }
+    if (IS_APP) openExternal('https://wa.me/?text=' + encodeURIComponent(msg)).catch(function () { toast('Código: ' + fmtCode(z[0])); });
+    else if (navigator.share) navigator.share({title:'My Wallet', text:msg}).catch(function () {}); else { try { navigator.clipboard.writeText(msg).then(function () { toast('Mensaje copiado, pégalo en WhatsApp'); }); } catch (e) { toast('Código: ' + fmtCode(z[0])); } } return true; }
   if (d.shRemove) { var r = d.shRemove.split('|'), s4 = shById(r[0]); if (!s4) return true; var bal = shBalances(s4).diff[r[1]] || 0;
     if (Math.abs(bal) > 0.004 && s4.meta.mode !== 'fondo') { toast('Primero tienen que quedar parejos con ' + shMember(s4, r[1]).name); return true; }
     if (confirmShAction !== d.shRemove) { confirmShAction = d.shRemove; toast('Toca "Quitar" otra vez para confirmar'); setTimeout(function () { confirmShAction = null; }, 5000); return true; }
