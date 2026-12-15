@@ -42,3 +42,17 @@ solo dejan leer y escribir a cada usuario en su propia carpeta. Para que el inic
 
 Al subir cambios a `main`, GitHub Pages publica la nueva versión. Si cambias archivos de la app,
 sube también el número de `VERSION` en `sw.js` para que los celulares descarguen la versión nueva.
+
+## App instalable (Android y Windows)
+
+La misma app empaquetada con [Tauri](https://tauri.app) (Rust). Descargas en
+**[Releases → la más nueva](https://github.com/Kydium/MyWallet/releases/latest)**:
+
+- `MyWallet-…-Android.apk`: ábrelo en el celular y permite instalar apps de fuentes desconocidas.
+- `MyWallet-…-Windows.exe`: instalador para Windows.
+
+Cada cambio en la app (index.html, app.js, src-tauri/…) compila una versión nueva automáticamente
+(`.github/workflows/app.yml`). El inicio de sesión con Google se hace en el navegador
+(`app-login.html`) y vuelve a la app con el enlace `mywallet://`.
+
+Para compilar en tu PC: `npm ci`, `npm run build:web`, `npx tauri build`.
