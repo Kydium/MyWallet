@@ -311,12 +311,12 @@ html[data-theme="dark"] .balance{border:1px solid #2E333B}
       <button type="button" data-ttype="ingreso">Ingreso</button>
       <button type="button" data-ttype="transfer">Transferencia</button>
     </div>
-    <label class="amount"><span class="cur" id="txCur">S/</span><input id="fAmount" inputmode="decimal" placeholder="0.00" aria-label="Monto" autocomplete="off"></label>
+    <label class="amount"><span class="cur" id="txCur">S/</span><input id="fAmount" inputmode="numeric" data-cash placeholder="0.00" aria-label="Monto" autocomplete="off"></label>
     <p class="err" id="fErr" role="alert"></p>
     <div id="catBlock"><span class="lab">Categoría</span><div class="catgrid" id="catGrid"></div></div>
     <div><span class="lab" id="accLabel">Cuenta</span><div class="chips" id="accChips"></div></div>
     <div id="toBlock"><span class="lab">Hacia</span><div class="chips" id="toChips"></div></div>
-    <div id="toAmtBox" style="display:none"><label class="lab" for="fToAmount" id="toAmtLab">Llega</label><input class="field" id="fToAmount" inputmode="decimal" placeholder="0.00"><p class="hint" id="toAmtHint"></p></div>
+    <div id="toAmtBox" style="display:none"><label class="lab" for="fToAmount" id="toAmtLab">Llega</label><input class="field" id="fToAmount" inputmode="numeric" data-cash placeholder="0.00"><p class="hint" id="toAmtHint"></p></div>
     <div><label class="lab" for="fDesc">Descripción</label><input class="field" id="fDesc" placeholder="Tottus Parra" maxlength="40">
       <div id="quickBox" style="display:none;margin-top:8px"><span class="sub" style="font-size:12px;display:block;margin-bottom:6px">Frecuentes (toca para llenar)</span><div class="chips" id="quickChips"></div></div></div>
     <div><label class="lab" for="fDate">Fecha</label><input class="field" id="fDate" type="date"></div>
@@ -412,7 +412,7 @@ html[data-theme="dark"] .balance{border:1px solid #2E333B}
       <button type="button" class="btn btn-ghost iconbtn-round" aria-label="Cerrar" data-close="billScrim"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div><label class="lab" for="bName">Nombre</label><input class="field" id="bName" maxlength="28" placeholder="Pasajes, alquiler, internet…"></div>
-    <div><label class="lab" for="bAmount">Monto cada vez</label><input class="field" id="bAmount" inputmode="decimal" placeholder="25.00"></div>
+    <div><label class="lab" for="bAmount">Monto cada vez</label><input class="field" id="bAmount" inputmode="numeric" data-cash placeholder="0.00"></div>
     <div><span class="lab">Se repite</span><div class="seg seg4" id="bFreq">
       <button type="button" data-bfreq="weekly">Semanal</button><button type="button" data-bfreq="monthly">Mensual</button><button type="button" data-bfreq="yearly">Anual</button><button type="button" data-bfreq="once">Una vez</button>
     </div></div>
@@ -439,6 +439,6 @@ html[data-theme="dark"] .balance{border:1px solid #2E333B}
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-database-compat.js"></script>
 <script src="firebase-config.js?v=10"></script>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

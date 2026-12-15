@@ -1150,7 +1150,7 @@ function viewPersonalizar() {
         '<label class="lab" for="sName">Cómo te saludamos</label><input class="field" id="sName" maxlength="20" value="' + esc(S.settings.name || '') + '" placeholder="Tu nombre">' +
         '<button class="btn btn-ghost btn-sm" data-logout style="margin-top:14px">' + svg(P.logout, 16, 2) + 'Cerrar sesión</button></div>' +
       '<div class="card"><h2>Instalar en este dispositivo</h2>' + install + '</div>' +
-      '<div class="card"><h2>Restablecer todo</h2><p class="sub" style="margin:0 0 12px;font-size:13px">Borra tus cuentas, tarjetas, movimientos, categorías, pagos fijos y metas para empezar de cero. No se puede deshacer.</p>' +
+      '<div class="card"><h2>Restablecer todo</h2><p class="sub" style="margin:0 0 12px;font-size:13px">Borra tus cuentas, tarjetas, movimientos, categorías, pagos fijos y metas para empezar de cero. Vuelven las categorías de siempre y la cuenta Efectivo. No se puede deshacer.</p>' +
         '<button class="btn btn-danger btn-sm" data-reset-open>' + svg('ti-trash', 16, 2) + 'Restablecer todo</button></div>' +
     '</div>' +
   '</div>';
@@ -1300,7 +1300,7 @@ function paintSh() {
   }
   el.innerHTML = '<div class="scrim on" data-sm-scrim><form class="sheet" id="smForm" novalidate role="dialog" aria-modal="true" aria-labelledby="smTitle">' +
     '<div class="row-between" style="align-items:center"><h2 id="smTitle" style="margin:0;font-size:18px">' + title + '</h2><button type="button" class="btn btn-ghost iconbtn-round" data-sm-close aria-label="Cerrar">' + svg('<path d="M6 6l12 12M18 6 6 18"/>', 18, 2) + '</button></div>' +
-    (amountField ? '<label class="amount"><span class="cur">' + esc(S.settings.currency) + '</span><input id="smAmount" inputmode="decimal" placeholder="0.00" aria-label="Monto" autocomplete="off" value="' + esc(SM.smAmount != null ? SM.smAmount : (SM.amount != null ? SM.amount : '')) + '"></label>' : '') +
+    (amountField ? '<label class="amount"><span class="cur">' + esc(S.settings.currency) + '</span><input id="smAmount" inputmode="numeric" data-cash placeholder="0.00" aria-label="Monto" autocomplete="off" value="' + esc(SM.smAmount != null ? SM.smAmount : (SM.amount != null ? SM.amount : '')) + '"></label>' : '') +
     '<p class="err" id="smErr" role="alert">' + esc(SM.err || '') + '</p>' + body +
     '<button type="submit" class="btn btn-primary" style="height:54px;font-size:16px;flex-shrink:0">' + btn + '</button></form></div>';
 }
@@ -1770,6 +1770,16 @@ document.addEventListener('change', function (e) {
   remindCount = null; put('settings/remind', c); toast('Recordatorios actualizados');
 });
 
+/* Monto tipo caja registradora: escribes solo números y los dos últimos son los céntimos (5050 → 50.50). */
+function cashFormat(el) {
+  var digits = String(el.value || '').replace(/\D/g, '').replace(/^0+/, '').slice(0, 10);
+  el.value = digits ? (parseInt(digits, 10) / 100).toFixed(2) : '';
+  try { var n = el.value.length; el.setSelectionRange(n, n); } catch (e) {}
+}
+document.addEventListener('input', function (e) { var el = e.target; if (el && el.hasAttribute && el.hasAttribute('data-cash')) cashFormat(el); }, true);
+['focus', 'click'].forEach(function (ev) {
+  document.addEventListener(ev, function (e) { var el = e.target; if (el && el.hasAttribute && el.hasAttribute('data-cash')) setTimeout(function () { try { var n = el.value.length; el.setSelectionRange(n, n); } catch (x) {} }, 0); }, true);
+});
 function render() {
   if (!S.user || $('app').hidden) return;
   applyAccent(); renderNav();
@@ -1908,7 +1918,7 @@ function openReset() {
     '<div class="row-between" style="align-items:center"><h2 id="resetTitle" style="margin:0;font-size:18px">¿Restablecer todo?</h2><button type="button" class="btn btn-ghost iconbtn-round" aria-label="Cerrar" data-reset-close>' + svg('ti-x', 18, 2) + '</button></div>' +
     '<div class="shdebt mine" style="display:block;font-size:14px;line-height:1.5"><b>Se borrará para siempre:</b><br>' +
       plural(S.accounts.length, 'cuenta o tarjeta', 'cuentas y tarjetas') + ', ' + plural(n, 'movimiento', 'movimientos') + ', ' + plural(S.cats.length, 'categoría', 'categorías') + ', ' + plural(S.bills.length, 'pago fijo', 'pagos fijos') + ' y ' + plural(S.goals.length, 'meta', 'metas') + '.</div>' +
-    '<p class="sub" style="margin:0;font-size:13px">Se mantienen tu nombre, el tema, la moneda y tus cuentas compartidas.</p>' +
+    '<p class="sub" style="margin:0;font-size:13px">Vuelven las categorías de siempre y la cuenta Efectivo en cero. Se mantienen tu nombre, el tema, la moneda y tus cuentas compartidas.</p>' +
     '<div><label class="lab" for="resetWord">Para confirmar, escribe <b>' + RESET_WORD + '</b></label><input class="field" id="resetWord" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="' + RESET_WORD + '"></div>' +
     '<p class="err" id="resetErr" role="alert"></p>' +
     '<div style="display:flex;gap:10px"><button type="button" class="btn btn-ghost" data-reset-close style="height:54px;flex:1">Cancelar</button><button type="submit" class="btn btn-danger" id="resetGo" style="height:54px;flex:1" disabled>Borrar todo</button></div>' +
@@ -1920,7 +1930,10 @@ function openReset() {
     e.preventDefault();
     if (w.value.trim().toUpperCase() !== RESET_WORD) { $('resetErr').textContent = 'Escribe ' + RESET_WORD + ' tal cual.'; return; }
     closeReset();
-    patch({accounts:null, cats:null, tx:null, goals:null, bills:null});
+    var fresh = {accounts:{}, cats:{}, tx:null, goals:null, bills:null};
+    defaultCats().forEach(function (c, i) { c.order = i + 1; fresh.cats[globalId()] = c; });
+    fresh.accounts[globalId()] = {name:'Efectivo', type:'efectivo', initial:0, color:'verde', icon:'cash', order:1};
+    patch(fresh);
     toast('Listo, empezaste de cero');
   });
   setTimeout(function () { w.focus(); }, 60);
