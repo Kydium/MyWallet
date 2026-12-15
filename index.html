@@ -164,6 +164,21 @@ main{flex:1;min-width:0;padding:32px 32px 48px}
 .week .b{width:100%;max-width:34px;border-radius:8px}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--btn-dark);color:var(--btn-dark-fg);padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:all .25s;z-index:60;max-width:calc(100vw - 32px)}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.act{pointer-events:auto;display:flex;align-items:center;gap:16px}
+.lockscreen{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
+.lockscreen[hidden]{display:none}
+.lockbox{width:100%;max-width:320px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pindots{display:flex;gap:16px;margin:22px 0 26px}
+.pindots i{width:14px;height:14px;border-radius:7px;border:2px solid var(--ink);box-sizing:border-box}
+.pindots i.on{background:var(--ink)}
+.pindots.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.keypad{display:grid;grid-template-columns:repeat(3,72px);gap:14px 26px;margin-bottom:22px}
+.lk{width:72px;height:72px;border-radius:36px;border:0;background:var(--surface);color:var(--ink);font-size:26px;font-weight:600;font-family:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 0 var(--hair)}
+.lk:active{background:var(--soft)}
+span.lk,.keypad>span{width:72px;height:72px}
+@media (prefers-reduced-motion: reduce){.pindots.shake{animation:none}}
+.toastbtn{background:rgba(128,128,128,.24);border:0;border-radius:10px;padding:7px 12px;color:inherit;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}
 .scrim{position:fixed;inset:0;background:var(--scrim);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
 .scrim.on{display:flex}
 .sheet{background:var(--bg);width:100%;max-width:480px;border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 32px);overflow:auto}
@@ -296,12 +311,14 @@ html[data-theme="dark"] .balance{border:1px solid #2E333B}
       <button type="button" data-ttype="ingreso">Ingreso</button>
       <button type="button" data-ttype="transfer">Transferencia</button>
     </div>
-    <label class="amount"><span class="cur">S/</span><input id="fAmount" inputmode="decimal" placeholder="0.00" aria-label="Monto" autocomplete="off"></label>
+    <label class="amount"><span class="cur" id="txCur">S/</span><input id="fAmount" inputmode="decimal" placeholder="0.00" aria-label="Monto" autocomplete="off"></label>
     <p class="err" id="fErr" role="alert"></p>
     <div id="catBlock"><span class="lab">Categoría</span><div class="catgrid" id="catGrid"></div></div>
     <div><span class="lab" id="accLabel">Cuenta</span><div class="chips" id="accChips"></div></div>
     <div id="toBlock"><span class="lab">Hacia</span><div class="chips" id="toChips"></div></div>
-    <div><label class="lab" for="fDesc">Descripción</label><input class="field" id="fDesc" placeholder="Tottus Parra" maxlength="40"></div>
+    <div id="toAmtBox" style="display:none"><label class="lab" for="fToAmount" id="toAmtLab">Llega</label><input class="field" id="fToAmount" inputmode="decimal" placeholder="0.00"><p class="hint" id="toAmtHint"></p></div>
+    <div><label class="lab" for="fDesc">Descripción</label><input class="field" id="fDesc" placeholder="Tottus Parra" maxlength="40">
+      <div id="quickBox" style="display:none;margin-top:8px"><span class="sub" style="font-size:12px;display:block;margin-bottom:6px">Frecuentes (toca para llenar)</span><div class="chips" id="quickChips"></div></div></div>
     <div><label class="lab" for="fDate">Fecha</label><input class="field" id="fDate" type="date"></div>
     <div style="display:flex;gap:10px">
       <button type="button" class="btn btn-danger" id="txDelete" style="height:54px">Eliminar</button>
@@ -320,6 +337,7 @@ html[data-theme="dark"] .balance{border:1px solid #2E333B}
     <div class="preview" id="accPreview"></div>
     <div><span class="lab">Tipo</span><div class="chips" id="typeChips"></div><p class="hint" id="typeHint" style="display:none">El tipo no se puede cambiar porque la cuenta ya tiene movimientos.</p></div>
     <div><label class="lab" for="aName">Nombre</label><input class="field" id="aName" maxlength="24" placeholder="Ahorros Interbank"></div>
+    <div id="curBlock"><span class="lab">Moneda de la cuenta</span><div class="seg" id="curSeg"></div></div>
     <div id="plainFields"><label class="lab" for="aBal">Saldo actual</label><input class="field" id="aBal" inputmode="decimal" placeholder="0.00"></div>
     <div id="creditFields" style="display:none;flex-direction:column;gap:12px">
       <div class="two">
@@ -414,12 +432,13 @@ html[data-theme="dark"] .balance{border:1px solid #2E333B}
 
 <div id="shModal"></div>
 <div id="resetModal"></div>
+<div class="lockscreen" id="lockScreen" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-database-compat.js"></script>
 <script src="firebase-config.js?v=10"></script>
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>

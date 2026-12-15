@@ -1,7 +1,7 @@
 // Service worker de My Wallet: guarda la app para que abra rápido y sin conexión.
 // Los datos no pasan por aquí: Firebase los maneja directamente.
-var VERSION = 'mywallet-v16';
-var SHELL = ['./', 'index.html', 'app.js?v=16', 'firebase-config.js?v=10', 'manifest.json',
+var VERSION = 'mywallet-v17';
+var SHELL = ['./', 'index.html', 'app.js?v=17', 'firebase-config.js?v=10', 'manifest.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/names.json'];
 
 self.addEventListener('install', function (e) {

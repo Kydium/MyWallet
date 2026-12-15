@@ -40,7 +40,22 @@ jobs:
             adb shell am start -W -a android.intent.action.VIEW -d "mywallet://auth#id=PRUEBA&at=PRUEBA" io.github.kydium.mywallet || true
             sleep 8
             adb exec-out screencap -p > shots/2-enlace.png
-            adb logcat -d | grep -iE "chromium|tauri|mywallet|AndroidRuntime" | tail -n 80 > shots/log.txt || true
+            adb shell am start -W -a android.intent.action.VIEW -d "mywallet://probar-excel" io.github.kydium.mywallet || true
+            sleep 4
+            adb exec-out screencap -p > shots/3-excel.png
+            adb shell ls -la /storage/emulated/0/Download/ > shots/descargas.txt 2>&1 || true
+            adb shell am start -W -a android.intent.action.VIEW -d "mywallet://probar-aviso" io.github.kydium.mywallet || true
+            sleep 4
+            adb exec-out screencap -p > shots/4-permiso-aviso.png
+            adb shell pm grant io.github.kydium.mywallet android.permission.POST_NOTIFICATIONS || true
+            adb shell am start -W -a android.intent.action.VIEW -d "mywallet://probar-aviso" io.github.kydium.mywallet || true
+            sleep 4
+            adb shell dumpsys notification --noredact | grep -iE "mywallet|android.title|android.text" | head -20 > shots/avisos.txt || true
+            adb shell cmd statusbar expand-notifications || true
+            sleep 2
+            adb exec-out screencap -p > shots/5-aviso.png
+            adb shell cmd statusbar collapse || true
+            adb logcat -d | grep -iE "chromium|tauri|mywallet|AndroidRuntime|RustStdoutStderr|Notification" | tail -n 80 > shots/log.txt || true
       - name: Guardar capturas en la rama capturas
         if: always()
         run: |
